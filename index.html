@@ -2,25 +2,28 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Dra. Lituania | Psicóloga</title>
+<title>Dra. Lituânia Spínola | Psicóloga</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+/* AJUSTE DO PULO DO MENU E ROLAGEM SUAVE */
+html {
+  scroll-padding-top: 90px;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
   color: #2d2d2d;
-
-  /* FUNDO DO SITE */
   background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
   background-size: cover;
   background-attachment: fixed;
 }
 
-/* CAMADA CLARA POR CIMA (pra não atrapalhar leitura) */
 body::before {
   content: "";
   position: fixed;
@@ -30,12 +33,73 @@ body::before {
   z-index: -1;
 }
 
-/* HEADER */
+/* MENU SUPERIOR (NAVBAR) FIXO */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 5%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  text-align: center;
+  color: #6FAF9F;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-logo i {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.nav-logo .name {
+  font-weight: 600;
+  font-size: 18px;
+  color: #2d2d2d;
+}
+
+.nav-logo .prof {
+  font-size: 12px;
+  color: #666;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #2d2d2d;
+  font-weight: 400;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #6FAF9F;
+}
+
+/* HEADER PRINCIPAL */
 header {
   padding: 120px 20px;
   text-align: center;
   color: white;
-
   background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e');
   background-size: cover;
   background-position: center;
@@ -47,21 +111,20 @@ header p,
 header .btn {
   position: relative;
   z-index: 1;
-  /* Dica rápida: caso o texto branco fique difícil de ler sobre a imagem clara, 
-     você pode adicionar uma leve sombra no texto descomentando a linha abaixo: */
-  /* text-shadow: 2px 2px 5px rgba(0,0,0,0.7); */
 }
 
 header h1 {
   font-size: 40px;
+  margin-top: 0;
 }
 
 header p {
-  max-width: 600px;
+  max-width: 700px;
   margin: 15px auto;
+  line-height: 1.6;
 }
 
-/* BOTÃO */
+/* BOTÕES GERAIS */
 .btn {
   display: inline-block;
   margin-top: 25px;
@@ -70,17 +133,29 @@ header p {
   color: white;
   border-radius: 30px;
   text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
-/* SEÇÕES */
+.btn:hover {
+  background: #5b9687;
+}
+
+.btn-nav {
+  margin-top: 0;
+  padding: 10px 20px;
+}
+
+/* SEÇÕES GERAIS */
 section {
-  max-width: 1100px;
+  max-width: 1000px;
   margin: auto;
-  padding: 50px 20px;
+  padding: 60px 20px;
 }
 
 h2 {
   margin-bottom: 20px;
+  text-align: center;
 }
 
 /* GRID */
@@ -90,14 +165,116 @@ h2 {
 }
 
 .cards-3 {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
 }
 
-/* CARDS */
+/* CARDS PADRÃO */
 .card {
   background: white;
   padding: 25px;
   border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  line-height: 1.6;
+}
+
+/* CARDS ANIMADOS (Principais Demandas) */
+.demand-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.demand-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d2d2d;
+  position: absolute;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.demand-desc {
+  font-size: 15px;
+  color: #444;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  margin: 0;
+}
+
+.demand-card:hover .demand-title,
+.demand-card:focus .demand-title {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.demand-card:hover .demand-desc,
+.demand-card:focus .demand-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CARDS DE CONTATO (ESTILO HORIZONTAL) */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  border-left: 5px solid #6FAF9F;
+}
+
+.contact-card i {
+  font-size: 30px;
+  color: #6FAF9F;
+  margin-right: 20px;
+}
+
+.contact-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.contact-card strong {
+  font-size: 16px;
+  color: #2d2d2d;
+}
+
+/* LINK DO ENDEREÇO */
+.address-link {
+  color: #2d2d2d;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.address-link:hover {
+  color: #6FAF9F;
+  text-decoration: underline;
+}
+
+/* MAPA */
+.map-container {
+  margin-top: 40px;
+  border-radius: 12px;
+  overflow: hidden;
   box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
 
@@ -106,23 +283,102 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
+  align-items: center;
 }
 
-img {
-  width: 100%;
+/* ESTILO DA FOTO ALINHADA NO SOBRE MIM */
+.foto-perfil {
+  float: left;
+  width: 210px;
+  margin-right: 25px;
+  margin-bottom: 15px;
+  margin-top: 15px;
   border-radius: 12px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
 }
 
-/* WHATSAPP */
+/* ESTILO PARA A FOTO DO CONSULTÓRIO */
+.foto-consultorio {
+  width: 100%;
+  max-width: 400px; /* Reduzi o tamanho máximo para ficar harmonioso */
+  border-radius: 12px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+  display: block;
+  margin: 0 auto; /* Centraliza a foto */
+}
+
+/* RODAPÉ (FOOTER) */
+footer {
+  background-color: #2d2d2d;
+  color: white;
+  padding: 60px 20px;
+  margin-top: 40px;
+}
+
+/* GARANTIR QUE TELEFONE E EMAIL FIQUEM BRANCOS NO CELULAR */
+footer a, 
+footer p, 
+footer span {
+  color: white !important;
+  text-decoration: none !important;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.footer-logo {
+  color: #6FAF9F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-logo i {
+  font-size: 35px;
+}
+
+.footer-logo h3 {
+  color: white;
+  margin: 15px 0 5px 0;
+}
+
+.footer-container h4 {
+  color: #6FAF9F;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.footer-container p {
+  font-size: 14px;
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.footer-container p i {
+  margin-right: 10px;
+  color: #6FAF9F;
+}
+
+/* WHATSAPP FLUTUANTE */
 .whatsapp {
   position: fixed;
   bottom: 20px;
   right: 20px;
   background: #25D366;
-  color: white;
+  color: white !important;
   padding: 16px;
   border-radius: 50%;
   text-decoration: none;
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 100;
 }
 
 /* RESPONSIVO */
@@ -130,105 +386,219 @@ img {
   .two-columns {
     grid-template-columns: 1fr;
   }
+  .navbar {
+    justify-content: center;
+    text-align: center;
+  }
+  .cards-3 {
+    grid-template-columns: 1fr;
+  }
+  .foto-perfil {
+    float: none;
+    display: block;
+    margin: 0 auto 20px auto;
+  }
 }
-
 </style>
 </head>
 
 <body>
 
+<nav class="navbar">
+  <div class="nav-logo">
+    <i class="fa-solid fa-brain"></i>
+    <div class="name">Lituânia Spínola</div>
+    <div class="prof">Psicóloga</div>
+  </div>
+  
+  <ul class="nav-links">
+    <li><a href="#">Início</a></li>
+    <li><a href="#para-voce">Para Você</a></li>
+    <li><a href="#meu-atendimento">Meu Atendimento</a></li>
+    <li><a href="#para-sua-empresa">Para Sua Empresa</a></li>
+    <li><a href="#sobre">Sobre Mim</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+
+  <a class="btn btn-nav" href="https://wa.me/5585999645426?text=Olá%20Dra,%20gostaria%20de%20agendar%20um%20horário">
+    <i class="fa-brands fa-whatsapp"></i> Fale Comigo
+  </a>
+</nav>
+
 <header>
-  <h1>Dra. Lituania</h1>
-  <p>Psicóloga especializada em ansiedade, relacionamentos e desenvolvimento emocional.</p>
+  <h1>Lituânia Spínola</h1>
+  <p>Há pessoas que sofrem em silêncio, tentando aguentar tudo sozinhas até o corpo e o emocional darem sinais de sobrecarga. Meu trabalho é oferecer um espaço seguro para compreender esses sinais, identificar padrões de comportamento e construir mudanças possíveis e consistentes.</p>
 
   <a class="btn" href="https://wa.me/5585999645426?text=Olá%20Dra,%20gostaria%20de%20agendar%20um%20horário">
     Agendar consulta
   </a>
 </header>
 
-<section>
-<h2>Principais demandas atendidas</h2>
+<section id="para-voce">
+  <h2>Principais demandas atendidas</h2>
+  <div class="grid cards-3">
+    
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Ansiedade</span>
+      <p class="demand-desc">Sintomas como preocupação constante, medo, tensão e dificuldade para relaxar.</p>
+    </div>
 
-<div class="grid cards-3">
-<div class="card">
-<strong>Ansiedade</strong>
-<p>Sintomas como preocupação constante, medo, tensão e dificuldade para relaxar.</p>
-</div>
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Depressão</span>
+      <p class="demand-desc">Tristeza persistente, desânimo, falta de motivação e perda de interesse.</p>
+    </div>
 
-<div class="card">
-<strong>Depressão</strong>
-<p>Tristeza persistente, desânimo, falta de motivação e perda de interesse.</p>
-</div>
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Relacionamentos</span>
+      <p class="demand-desc">Dificuldades em vínculos amorosos, familiares e sociais.</p>
+    </div>
 
-<div class="card">
-<strong>Relacionamentos</strong>
-<p>Dificuldades em vínculos amorosos, familiares e sociais.</p>
-</div>
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Autoestima</span>
+      <p class="demand-desc">Desenvolvimento da autoconfiança e fortalecimento emocional.</p>
+    </div>
 
-<div class="card">
-<strong>Autoestima</strong>
-<p>Desenvolvimento da autoconfiança e fortalecimento emocional.</p>
-</div>
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Esgotamento e explosão emocional</span>
+      <p class="demand-desc">Apoio psicológico para homens que estão no limite emocional, com irritação frequente, explosões de raiva e dificuldade de se controlar.</p>
+    </div>
 
-<div class="card">
-<strong>Estresse</strong>
-<p>Excesso de pressão no dia a dia, trabalho ou vida pessoal.</p>
-</div>
+    <div class="demand-card" tabindex="0">
+      <span class="demand-title">Autoconhecimento</span>
+      <p class="demand-desc">Compreender padrões emocionais e tomar decisões mais conscientes.</p>
+    </div>
 
-<div class="card">
-<strong>Autoconhecimento</strong>
-<p>Compreender padrões emocionais e tomar decisões mais conscientes.</p>
-</div>
-</div>
+  </div>
 </section>
 
-<section class="two-columns">
-<div>
-<img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f">
-</div>
-
-<div>
-<h2>Como funciona o atendimento</h2>
-<p>
-O atendimento é realizado de forma individual, com sessões semanais de aproximadamente 50 minutos.
-</p>
-
-<p>
-Durante as sessões, trabalhamos juntos para entender suas dificuldades e encontrar caminhos possíveis para lidar com elas.
-</p>
-
-<p>
-✔ Atendimento online e presencial<br>
-✔ Sessões sigilosas<br>
-✔ Abordagem humanizada
-</p>
-</div>
+<section class="two-columns" id="meu-atendimento">
+  <div>
+    <img src="consultorio.jpg" alt="Consultório Dra. Lituânia Spínola" class="foto-consultorio">
+  </div>
+  <div>
+    <h2>Como funciona o atendimento</h2>
+    <p>O atendimento é realizado de forma individual, com sessões semanais de aproximadamente 50 minutos.</p>
+    <p>Durante as sessões, trabalhamos juntos para entender suas dificuldades e encontrar caminhos possíveis para lidar com elas.</p>
+    <p>
+      ✔ Atendimento online ou presencial<br>
+      ✔ Sessões sigilosas<br>
+      ✔ Abordagem humanizada
+    </p>
+  </div>
 </section>
 
-<section>
-<h2>Por que fazer terapia?</h2>
-
-<div class="grid cards-3">
-<div class="card">Melhora na qualidade de vida</div>
-<div class="card">Redução da ansiedade</div>
-<div class="card">Mais clareza emocional</div>
-<div class="card">Fortalecimento da autoestima</div>
-<div class="card">Melhores relações</div>
-<div class="card">Tomada de decisões mais seguras</div>
-</div>
+<section id="para-sua-empresa">
+  <h2 style="text-align: left; margin-bottom: 30px;">Para Sua Empresa</h2>
+  <div class="two-columns">
+    <div>
+      <p>Apoio psicológico para colaboradores com burnout, esgotamento emocional, ansiedade, estresse e dificuldade de adaptação ao ambiente de trabalho.</p>
+      <p>
+        ✔ Cuidado emocional no ambiente de trabalho<br>
+        ✔ Apoio psicológico para equipes<br>
+        ✔ Saúde mental para sua empresa<br>
+        ✔ Atendimento psicológico corporativo<br>
+        ✔ Bem-estar emocional no trabalho
+      </p>
+    </div>
+    <div>
+      <img src="https://natureatworksc.org/wp-content/uploads/2025/06/who-we-are-About-page--1024x683.jpg" alt="Apoio psicológico para equipes e corporativo" style="width: 100%; border-radius: 12px;">
+    </div>
+  </div>
 </section>
 
-<section style="text-align:center;">
-<h2>Agende sua sessão</h2>
-<p>Entre em contato e dê o primeiro passo para cuidar da sua saúde emocional.</p>
-
-<a class="btn" href="https://wa.me/5585999645426?text=Olá%20Dra,%20gostaria%20de%20agendar%20um%20horário">
-Falar no WhatsApp
-</a>
+<section id="sobre">
+  <h2>Sobre Mim</h2>
+  <div class="card" style="text-align: justify; padding: 30px;">
+    <img src="lituania.png" alt="Dra. Lituânia Spínola" class="foto-perfil">
+    
+    <p style="margin-top: 0;">Psicóloga com 20 anos de experiência clínica, atuando no atendimento de ansiedade, depressão, sofrimento emocional e dificuldades relacionadas ao comportamento.</p>
+    <p>Minha abordagem é a Análise do Comportamento, uma linha da Psicologia que busca compreender os padrões de comportamento, os contextos em que eles ocorrem e as consequências que os mantêm.</p>
+    <p>A partir dessa análise, o processo terapêutico favorece mudanças mais assertivas, funcionais e sustentáveis.</p>
+    <p>Também atuo no atendimento de homens que enfrentam irritação frequente, dificuldade de autocontrole, explosões emocionais e agressividade.</p>
+    <p>Muitas vezes, esse sofrimento aparece de forma silenciosa, e a psicoterapia pode ser um espaço importante para reconhecer gatilhos, desenvolver recursos emocionais e retomar o equilíbrio e a qualidade de vida e nos relacionamentos.</p>
+    
+    <div style="clear: both;"></div>
+  </div>
 </section>
+
+<section id="contato">
+  <h2 style="text-align: center;">Contato</h2>
+  <p style="text-align: center;">Entre em contato conosco pelos canais abaixo</p>
+  
+  <div class="contact-cards">
+    <div class="contact-card">
+      <i class="fa-brands fa-whatsapp"></i>
+      <div>
+        <strong>WhatsApp</strong>
+        <p>(85) 99964-5426</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fa-regular fa-envelope"></i>
+      <div>
+        <strong>E-mail</strong>
+        <p>litspinola@hotmail.com</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <div>
+        <strong>Endereço</strong>
+        <p>
+          <a class="address-link" href="https://maps.google.com/?q=R.+Ary+Barroso,+100+-+Papicu,+Fortaleza+-+CE,+60175-705" target="_blank">
+            R. Ary Barroso, 100 - Papicu<br>Fortaleza - CE, 60175-705
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe 
+      src="https://maps.google.com/maps?q=R.%20Ary%20Barroso,%20100%20-%20Papicu,%20Fortaleza%20-%20CE,%2060175-705&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+      width="100%" 
+      height="350" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <i class="fa-solid fa-brain"></i>
+      <h3>Lituânia Spínola</h3>
+      <p style="margin:0;">Psicologia</p>
+    </div>
+    
+    <div>
+      <h4>SOBRE</h4>
+      <p>Sou Lituânia Spínola, psicóloga dedicada ao cuidado da saúde emocional, auxiliando no processo de autoconhecimento e desenvolvimento pessoal.</p>
+      <p>Dra. Lituânia Spínola<br>Psicóloga C.R.P 11/1444</p>
+    </div>
+
+    <div>
+      <h4>CONTATO</h4>
+      <p><i class="fa-regular fa-envelope"></i> litspinola@hotmail.com</p>
+      <p><i class="fa-brands fa-whatsapp"></i> (85) 99964-5426</p>
+      <p>
+        <i class="fa-solid fa-location-dot"></i> 
+        <a class="footer-address-link" href="https://maps.google.com/?q=R.+Ary+Barroso,+100+-+Papicu,+Fortaleza+-+CE,+60175-705" target="_blank">
+          R. Ary Barroso, 100 - Papicu, Fortaleza - CE, 60175-705
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
 
 <a class="whatsapp" href="https://wa.me/5585999645426?text=Olá%20Dra,%20gostaria%20de%20agendar%20um%20horário">
-💬
+  <i class="fa-brands fa-whatsapp"></i>
 </a>
 
 </body>
